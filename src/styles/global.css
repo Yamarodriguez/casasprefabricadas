@@ -995,6 +995,23 @@ ins.adsbygoogle { display: block; margin: 1.6rem auto; max-width: 100%; text-ali
    para que no quede tapado */
 body:has(ins.adsbygoogle[data-anchor-status="displayed"]) .whatsapp { bottom: 6.5rem; }
 
+/* Bloques puestos a mano (src/utils/anuncios.js): separados del texto,
+   con la etiqueta «Publicidad» que pide AdSense para que no se confundan
+   con el contenido. El superior reserva su alto: llega diferido y, sin
+   hueco, empujaría el texto que ya se está leyendo. Si AdSense no tiene
+   anuncio para ese hueco, el bloque entero desaparece. */
+.anuncio {
+  margin: 2.2rem auto; padding-top: .4rem; max-width: 100%;
+  border-top: 1px solid #e6e6e6; text-align: center; clear: both;
+}
+.contenido .anuncio__etiqueta {
+  margin: 0 0 .4rem; font-size: .72rem; letter-spacing: .08em;
+  text-transform: uppercase; color: #767676; text-align: center;
+}
+.anuncio ins.adsbygoogle { margin: 0 auto; }
+.anuncio--superior ins.adsbygoogle { min-height: 250px; }
+.anuncio:has(ins.adsbygoogle[data-ad-status="unfilled"]) { display: none; }
+
 /* ---------------------------------------------------------------- whatsapp */
 /* Boton flotante abajo a la derecha, verde de WhatsApp, como en el
    original: icono + "¿Como podemos ayudarte?" en escritorio, solo el

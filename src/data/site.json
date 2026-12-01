@@ -20,6 +20,19 @@
   "ga4": "G-HRHLS5C9NH"
  },
  "adsense": "ca-pub-7333712322602518",
+ "anuncios": {
+  "superior": "",
+  "articulo": "",
+  "multiplex": "",
+  "palabrasEntreAnuncios": 400,
+  "maximoEnTexto": 3,
+  "sinAnuncios": [
+   "/presupuesto/",
+   "/aviso-legal/",
+   "/politica-de-privacidad/",
+   "/politica-de-cookies/"
+  ]
+ },
  "verificaciones": {
   "google": "FJvEXdW9dmjrjt4_S-km7bf_Vb3smGjTusaotFC9BS4",
   "bing": ""

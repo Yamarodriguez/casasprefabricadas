@@ -8,6 +8,7 @@ import { generarExtras, renderExtras, tablaPrecios, trasPrimerParrafo } from '..
 import { descripcionSeo, tituloSeo } from '../utils/seo.js';
 import { hermanasDe, renderHermanas, directorioDe, completarDirectorio } from '../utils/indice.js';
 import { resumen, renderResumen, tablaComparativa, migasDe, servicioDe } from '../utils/aeo.js';
+import { alejarDelFormulario, bloque, hayAnuncios, intercalarEnTexto } from '../utils/anuncios.js';
 import fechas from '../data/fechas.json';
 import site from '../data/site.json';
 
@@ -39,16 +40,27 @@ const hermanas = renderHermanas(hermanasDe(pagina));
 const { html: saneado } = sanearImagenes(pagina.cuerpo);
 /* el directorio de localidades de la linea, completo, solo en la portada
    de cada tipo; en el resto se quita el que trajera la pagina */
-const cuerpo = completarDirectorio(
+/* Anuncios a mano (src/utils/anuncios.js): el «superior» va tras la
+   tabla si la hay y, si no, tras el resumen; nunca los dos, que quedarían
+   pegados. Los «articulo» se reparten entre los H2 del texto. */
+const conAnuncios = hayAnuncios(pagina.ruta);
+const tablas = tablaPrecios(pagina) + tablaComparativa(pagina);
+const anuncioTabla = conAnuncios && tablas ? bloque('superior') : '';
+const anuncioFinal = conAnuncios ? bloque('multiplex') : '';
+const montado = completarDirectorio(
   colocarFaq(
     // tabla de precios en las paginas de precios; comparativa de sistemas
     // en la portada, las raices de cada tipo de casa y las provincias
-    trasPrimerParrafo(reconstruir(marcarFaqAntiguo(saneado)), tablaPrecios(pagina) + tablaComparativa(pagina)),
+    trasPrimerParrafo(reconstruir(marcarFaqAntiguo(saneado)), tablas && tablas + anuncioTabla),
     extras + hermanas + renderFaq(faq, tituloFaq(pagina)),
   ),
   directorioDe(pagina),
   pagina, // solo la portada de cada tipo lleva el directorio completo
 );
+/* si la tabla va justo antes del formulario, el superior sube al resumen */
+const alejado = alejarDelFormulario(montado);
+const anuncioResumen = conAnuncios && (!tablas || alejado.quitado) ? bloque('superior') : '';
+const cuerpo = conAnuncios ? intercalarEnTexto(alejado.html) : montado;
 
 /* El cuerpo trae <aside data-formulario="1"></aside> donde estaba el
    Contact Form 7. Se parte por ahí para intercalar el componente. */
@@ -109,6 +121,7 @@ const fecha = fechas[pagina.ruta];
 >
   <div class="contenido contenedor">
     {enResumen && <Fragment set:html={enResumen} />}
+    {anuncioResumen && <Fragment set:html={anuncioResumen} />}
     {piezas.map((pieza, i) => (
       <>
         <Fragment set:html={pieza.html} />
@@ -126,5 +139,6 @@ const fecha = fechas[pagina.ruta];
         )}
       </>
     ))}
+    {anuncioFinal && <Fragment set:html={anuncioFinal} />}
   </div>
 </Base>
