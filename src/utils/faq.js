@@ -748,7 +748,7 @@ const TEMAS = {
     ],
   },
   modulares: {
-    ancla: /\bmodulares\b/,
+    ancla: /^\/modulares\/$/,
     evita: ['plazo'],
     lista: [
       {
@@ -784,7 +784,7 @@ const TEMAS = {
     ],
   },
   contenedores: {
-    ancla: /\bcontenedores\b/,
+    ancla: /^\/contenedores\/$/,
     evita: ['precio'],
     lista: [
       {
@@ -1409,7 +1409,7 @@ const RAICES = new Set([
    Madera Álava", "Steel Framing Ávila", "Casetas valencia"... se quita el
    producto y queda el lugar. */
 const PREFIJO_PRODUCTO =
-  /^(casas\s+(prefabricadas\s+)?(de\s+)?(hormig[oó]n\s+|madera\s+)?|steel\s+framing\s+|casetas\s+)/i;
+  /^(casas\s+(prefabricadas\s+)?(de\s+)?(hormig[oó]n\s+|madera\s+|modulares\s+|con\s+contenedores\s+)?|steel\s+framing\s+|casetas\s+)/i;
 
 /* Nombres que no salen bien de la palabra clave (en minúsculas, tal
    como quedan tras quitar el producto). Van con artículo cuando el

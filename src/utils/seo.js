@@ -130,6 +130,14 @@ export function tituloSeo(pagina) {
     }
   }
   const base = pagina.tituloSeo || pagina.titulo || '';
+  /* casas modulares por ciudad: conservar "modulares" aunque se acorte */
+  if (/^\/(modulares|contenedores)-/.test(pagina.ruta) && base.length > MAX_TITULO) {
+    const m = pagina.ruta.startsWith('/modulares') ? 'modulares' : 'con contenedores';
+    const l = pagina.palabraClave.replace(/^casas\s+prefabricadas\s+(modulares|con\s+contenedores)\s+/i, '');
+    for (const t of [`Casas prefabricadas ${m} en ${l}: precios`, `Casas prefabricadas ${m} en ${l}`, `Casas ${m} en ${l}`]) {
+      if (t.length <= MAX_TITULO) return t;
+    }
+  }
   if (base.length <= MAX_TITULO || !pagina.palabraClave) return base;
   const { linea, tema, lugar } = clasificar(pagina);
   const N = cap(LINEAS[linea].titulo);
@@ -148,6 +156,8 @@ export function tituloSeo(pagina) {
 /** Descripción de la página (o la que ya tenía, si no hay plantilla). */
 export function descripcionSeo(pagina) {
   if (!pagina.palabraClave) return pagina.descripcion || '';
+  /* casas modulares por ciudad (piloto): la plantilla genérica habla de madera/hormigón/Steel Framing */
+  if (/^\/(modulares|contenedores)-/.test(pagina.ruta)) return pagina.descripcion || '';
   const { linea, tema, lugar } = clasificar(pagina);
   const datos = { ...LINEAS[linea], L: lugar || '' };
   let plantilla;
